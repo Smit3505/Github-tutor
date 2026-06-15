@@ -60,6 +60,48 @@ python main.py
 
 Follow the generated lesson output and complete the next Git milestone in the `git_practice` folder. After finishing the task, press Enter in the terminal to continue.
 
+## 🎬 Demo
+
+A typical run starts by launching the tutor and ends with the AI confirming your progress.
+
+```bash
+python main.py
+```
+
+Expected flow:
+- The system loads your Gemini API credentials
+- It inspects `git_practice` and determines your current stage
+- It teaches one Git milestone with exact commands
+- It audits your repo state and reports PASS or NOT YET
+
+## 🧾 Example transcript
+
+```text
+> python main.py
+
+[Git Sensei] Stage: repository
+Create a Git repository in the `git_practice` folder, then run:
+  git init
+  echo "hello, git sensei!" > notes.txt
+  git add notes.txt
+  git commit -m "Add practice notes"
+
+After you finish, press Enter in this terminal to continue.
+
+[Repo Auditor] PASS: .git found, notes.txt exists, HEAD contains a commit.
+Next lesson: Working With Branches.
+```
+
+## 🏗️ Architecture
+
+This project is built around a small, reusable learning pipeline:
+
+- `main.py` acts as the entry point and creates the lesson workflow
+- `branch.py` detects repo progress, defines stage metadata, and builds the agent Crew
+- `crewai` agents run the teaching and auditing tasks
+- `crewai_tools` provides secure file and directory inspection
+- `git_practice` is the sandbox directory where users make commits, create branches, and draft PR notes
+
 ## 📚 How it works
 
 1. `main.py` loads API credentials from `.env`.

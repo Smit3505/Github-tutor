@@ -6,7 +6,7 @@ from crewai import Agent, Task, Crew, Process, LLM
 from crewai_tools import DirectoryReadTool, FileReadTool
 
 
-# 1. Load your Google AI Studio key from the .env file.
+# 1. Load your Google AI Studio key from the .env file..
 load_dotenv()
 
 gemini_api_key = os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY")
